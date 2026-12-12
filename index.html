@@ -320,18 +320,87 @@
   .btn.ghost-dark{border:1.5px solid var(--navy);color:var(--navy);background:transparent}
   .hero{background:linear-gradient(160deg,rgba(14,20,54,.93) 0%,rgba(20,27,69,.86) 55%,rgba(26,34,88,.9) 100%),url(assets/photos/hero.jpg) center/cover no-repeat!important}
   @media (max-width:900px){.masonry{columns:2 150px;column-gap:10px}.ph{margin-bottom:10px}.ph figcaption{font-size:12.5px;padding:20px 10px 8px}}
+
+  /* brand */
+  .brand .bt{display:flex;flex-direction:column;line-height:1}
+  .brand .bt b{font-size:20px;letter-spacing:.1em}
+  .brand .bt small{font-size:10.5px;letter-spacing:.22em;font-weight:500;color:#c4cadc;margin-top:3px}
+  /* hero video */
+  .hero{background:#0e1436!important}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .hero::before{z-index:1!important}
+  .hero .wrap,.hero .scroll{z-index:2!important}
+  .hero::before{opacity:1!important;background:linear-gradient(90deg,rgba(14,20,54,.92) 0%,rgba(14,20,54,.72) 45%,rgba(14,20,54,.35) 100%)!important;z-index:0}
+  .hero .wrap{grid-template-columns:minmax(0,640px)!important}
+  /* booking */
+  .c-book{grid-column:1/-1;background:var(--accent,#7fa2ff);border-color:transparent;color:#0e1436;font-family:inherit;cursor:pointer}
+  .c-book span{font-size:12px;font-weight:700;opacity:.75;margin-left:4px}
+  .bk[hidden]{display:none}
+  .bk{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+  .bk-dim{position:absolute;inset:0;background:rgba(8,12,34,.6);backdrop-filter:blur(3px)}
+  .bk-box{position:relative;background:#fff;border-radius:20px;width:100%;max-width:460px;max-height:calc(100svh - 32px);overflow:auto;padding:22px 22px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35);color:var(--navy)}
+  .bk-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:#eef1f8;font-size:22px;cursor:pointer;color:var(--navy);z-index:1}
+  .bk-ev{background:#fff7dc;border:1px solid #f3dd94;border-radius:14px;padding:14px;text-align:center;font-size:14px;margin-top:22px}
+  .bk-evt{font-size:12.5px;font-weight:800;color:#8a6500;margin-bottom:4px}
+  .bk-ev b{display:block;font-size:15px;line-height:1.45}
+  .bk-ev div:last-child{margin-top:6px;color:#5e4500}
+  .bk-ev [data-cd]{display:inline;font-family:Oswald,sans-serif;font-size:19px;color:#141b45}
+  .bk h3{font-size:21px;margin:18px 0 6px}
+  .bk-sub{color:#4a5072;font-size:14.5px}
+  .bk-l{display:block;font-weight:700;font-size:14px;margin:18px 0 7px}
+  .bk-l i{color:#e0475b;font-style:normal;margin-left:2px}
+  .bk-l span{font-weight:500;color:#6b7194;font-size:12.5px;margin-left:4px}
+  .cal{border:1px solid #e2e6f0;border-radius:14px;padding:10px}
+  .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .cal-h b{font-size:15px}
+  .cal-nav{width:32px;height:32px;border-radius:8px;border:1px solid #e2e6f0;background:#fff;font-size:18px;cursor:pointer;color:var(--navy)}
+  .cal-nav:disabled{opacity:.3;cursor:default}
+  .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-w span{font-size:12px;color:#6b7194;padding:4px 0}
+  .cal-g .d{height:44px;border-radius:9px;font-size:13.5px;color:#b8bdd0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid transparent;background:none;font-family:inherit}
+  .cal-g button.d{color:var(--navy);font-weight:700;background:#eef2fb;border-color:#d5dcf0;cursor:pointer}
+  .cal-g button.d small{font-size:10px;font-weight:600;color:#5a6aa8}
+  .cal-g button.d.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .cal-g button.d.on small{color:#c4cadc}
+  .bk-pick{font-size:13.5px;color:#5a6aa8;margin-top:8px;font-weight:600}
+  .bk input,.bk select{width:100%;height:48px;border:1.5px solid #d5dbe8;border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit;color:var(--navy);background:#fff}
+  .bk input:focus,.bk select:focus{outline:none;border-color:var(--navy)}
+  .bk-eq{background:#f4f6fb;border-radius:14px;padding:14px;margin-top:18px}
+  .bk-eqh b{font-size:14.5px}
+  .req{font-size:11px;font-weight:800;color:#e0475b;background:#ffe5e9;border-radius:6px;padding:1px 6px;margin-left:4px}
+  .bk-eq p{font-size:13.5px;color:#4a5072;margin:4px 0 10px}
+  .bk-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .bk-2 label{font-size:13px;font-weight:700}
+  .bk-2 label span{position:relative;display:block;margin-top:5px}
+  .bk-2 em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:#6b7194;font-size:14px}
+  .bk-2 input{padding-right:42px}
+  .bk-eq small{display:block;font-size:12.5px;color:#6b7194;margin-top:8px}
+  .bk-err{color:#e0475b;font-size:13.5px;font-weight:700;min-height:20px;margin-top:10px}
+  .bk-go{display:block;width:100%;height:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;line-height:54px}
+  .bk-note{font-size:12.5px;color:#6b7194;text-align:center;margin-top:10px}
+  .bk-ok{width:60px;height:60px;border-radius:50%;background:#e6f6ec;color:#1f9d55;font-size:32px;display:flex;align-items:center;justify-content:center;margin:26px auto 0}
+  #bkDone{text-align:center}
+  .bk-sum{white-space:pre-wrap;text-align:left;background:#f4f6fb;border-radius:12px;padding:14px;font-size:14px;margin:16px 0;font-family:inherit}
+  .bk-acts{display:grid;gap:8px}
+  .bk-alt{display:block;border:1.5px solid #d5dbe8;background:#fff;border-radius:12px;padding:12px;font-size:14.5px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit}
+  body.bk-open{overflow:hidden}
+  @media (max-width:900px){
+    .hero::before{background:linear-gradient(180deg,rgba(14,20,54,.55) 0%,rgba(14,20,54,.78) 45%,rgba(14,20,54,.95) 100%)!important}
+    .hero .wrap{grid-template-columns:1fr!important}
+    .brand .bt b{font-size:18px}
+  }
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="evbar" href="#event">
+  <a class="evbar" href="#contact" data-book>
     <span class="evb">🎁 연말 입단 이벤트</span>
     <span class="evt">3개월 선등록 시 <b>80만원 상당 장비 지원</b> + <b>10만원 상당 유니폼 무상 증정</b></span>
     <span class="evc">12/31(목) 마감까지 <b data-cd>-</b></span>
   </a>
   <div class="wrap">
-    <a href="#top" class="brand"><img src="assets/emblem.png" alt="">BEAST</a>
+    <a href="#top" class="brand"><img src="assets/emblem.png" alt=""><span class="bt"><b>BEAST</b><small>ICE HOCKEY CLUB</small></span></a>
     <button class="burger" aria-label="메뉴 열기" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     <nav class="menu" id="menu">
       <a href="#about">팀 소개</a>
@@ -343,12 +412,13 @@
       <a href="#media">릴스</a>
       <a href="#blog">블로그</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact" class="cta">무료 체험 신청</a>
+      <a href="#contact" class="cta" data-book>무료 체험 예약</a>
     </nav>
   </div>
 </header>
 
 <section class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero_poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div>
       <div class="eyebrow">Beast Ice Hockey Club · Since 2024</div>
@@ -364,10 +434,10 @@
         <a class="c-btn c-main" href="sms:01090420578?&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4%20%EC%B2%B4%ED%97%98%C2%B7%EC%9E%85%EB%8B%A8%20%EC%83%81%EB%8B%B4%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A-%20%EC%95%84%EC%9D%B4%20%EB%82%98%EC%9D%B4%28%ED%95%99%EB%85%84%29%3A%0A-%20%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8A%B8%20/%20%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4%20%EA%B2%BD%ED%97%98%3A%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%B2%B4%ED%97%98%20%EC%9A%94%EC%9D%BC%28%ED%86%A0/%EC%9D%BC%29%3A">💬 문자 상담 <span>양식 자동 입력</span></a>
         <a class="c-btn" href="tel:010-9042-0578">📞 전화 상담</a>
         <a class="c-btn" href="https://ig.me/m/beast_icehockey" target="_blank" rel="noopener">📷 인스타 DM</a>
+        <button class="c-btn c-book" type="button" data-book>⛸ 체험 예약 <span>상시 무료</span></button>
         <button class="c-copy" type="button" data-copy>문자가 안 열리나요? 번호·양식 복사</button>
       </div>
     </div>
-    <img class="emblem" src="assets/emblem.png" alt="BEAST 엠블럼">
   </div>
   <a class="scroll" href="#why">SCROLL ↓</a>
 </section>
@@ -391,7 +461,7 @@
       <div class="ecard hot reveal"><div class="ei">👕</div><b>10만원 상당 유니폼 무상 증정</b><span>12월 31일까지 등록 시</span></div>
     </div>
     <div class="ecount">이벤트 마감까지 <b data-cd>-</b> <small>· 12월 31일(목) 23:59</small></div>
-    <a class="btn primary" href="#contact">무료 체험 신청하기 →</a>
+    <a class="btn primary" href="#contact" data-book>무료 체험 예약하기 →</a>
   </div>
 </section>
 
@@ -717,6 +787,7 @@
         <a class="c-btn c-main" href="sms:01090420578?&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4%20%EC%B2%B4%ED%97%98%C2%B7%EC%9E%85%EB%8B%A8%20%EC%83%81%EB%8B%B4%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A-%20%EC%95%84%EC%9D%B4%20%EB%82%98%EC%9D%B4%28%ED%95%99%EB%85%84%29%3A%0A-%20%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8A%B8%20/%20%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4%20%EA%B2%BD%ED%97%98%3A%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%B2%B4%ED%97%98%20%EC%9A%94%EC%9D%BC%28%ED%86%A0/%EC%9D%BC%29%3A">💬 문자 상담 <span>양식 자동 입력</span></a>
         <a class="c-btn" href="tel:010-9042-0578">📞 전화 상담</a>
         <a class="c-btn" href="https://ig.me/m/beast_icehockey" target="_blank" rel="noopener">📷 인스타 DM</a>
+        <button class="c-btn c-book" type="button" data-book>⛸ 체험 예약 <span>상시 무료</span></button>
         <button class="c-copy" type="button" data-copy>문자가 안 열리나요? 번호·양식 복사</button>
       </div>
     <div class="cgrid">
@@ -727,11 +798,70 @@
   </div>
 </section>
 
+
+<div class="bk" id="book" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+  <div class="bk-dim" data-close></div>
+  <div class="bk-box">
+    <button class="bk-x" type="button" data-close aria-label="닫기">×</button>
+    <div id="bkForm">
+      <div class="bk-ev">
+        <div class="bk-evt">🎁 연말 입단 이벤트</div>
+        <b>12/31(목)까지 3개월 선등록 시<br>80만원 상당 장비 지원 + 10만원 상당 유니폼 무상 증정</b>
+        <div>마감까지 <b data-cd>-</b></div>
+      </div>
+      <h3 id="bkTitle">무료 체험 예약</h3>
+      <p class="bk-sub">체험과 장비 대여는 이벤트와 관계없이 항상 무료예요.<br>자세한 안내는 예약 확인 후 전화로 드릴게요.</p>
+      <form id="bkf" novalidate>
+        <label class="bk-l">원하는 체험일 선택<i>*</i> <span>토 12:30 · 일 20:30 · 제니스링크</span></label>
+        <div class="cal">
+          <div class="cal-h"><button type="button" class="cal-nav" data-m="-1" aria-label="이전 달">‹</button><b id="calT"></b><button type="button" class="cal-nav" data-m="1" aria-label="다음 달">›</button></div>
+          <div class="cal-g cal-w"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal-g" id="calG"></div>
+        </div>
+        <div class="bk-pick" id="bkPick">날짜를 선택해 주세요</div>
+        <label class="bk-l" for="bkPhone">연락처<i>*</i></label>
+        <input id="bkPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" required>
+        <label class="bk-l" for="bkAge">아이 나이(학년)<i>*</i></label>
+        <select id="bkAge" required>
+          <option value="">선택해 주세요</option>
+          <option>5세</option><option>6세</option><option>7세</option>
+          <option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중1 이상</option>
+        </select>
+        <div class="bk-eq">
+          <div class="bk-eqh"><b>대여 장비 준비</b> <span class="req">필수</span></div>
+          <p>아이에게 맞는 보호대와 스케이트를 준비할게요.</p>
+          <div class="bk-2">
+            <label>키<span><input id="bkH" type="number" inputmode="numeric" placeholder="예: 120" min="80" max="190" required><em>cm</em></span></label>
+            <label>발 사이즈<span><input id="bkF" type="number" inputmode="numeric" placeholder="예: 200" min="120" max="300" step="5" required><em>mm</em></span></label>
+          </div>
+          <small>발 사이즈는 평소 신는 운동화 기준으로 알려주세요.</small>
+        </div>
+        <label class="bk-l" for="bkExp">스케이트 경험</label>
+        <select id="bkExp"><option>처음이에요</option><option>스케이트 조금 타봤어요</option><option>아이스하키 경험 있어요</option></select>
+        <p class="bk-err" id="bkErr" role="alert"></p>
+        <button class="bk-go" type="submit">체험 예약하기</button>
+        <p class="bk-note">예약하기를 누르면 문자 앱이 열리고 예약 내용이 자동으로 채워져요. <b>전송</b>만 누르면 접수됩니다.</p>
+      </form>
+    </div>
+    <div id="bkDone" hidden>
+      <div class="bk-ok">✓</div>
+      <h3>체험 예약 내용이 준비되었습니다</h3>
+      <p class="bk-sub">문자 앱에서 <b>전송</b>을 눌러야 접수가 완료돼요.<br>확인하는 대로 김동욱 감독이 바로 연락드릴게요.</p>
+      <pre class="bk-sum" id="bkSum"></pre>
+      <div class="bk-acts">
+        <a class="bk-go" id="bkSms" href="#">💬 문자 다시 열기</a>
+        <button class="bk-alt" type="button" id="bkCopy">문자가 안 열리나요? 내용 복사</button>
+        <a class="bk-alt" href="tel:010-9042-0578">📞 전화로 예약하기 010-9042-0578</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <nav class="mbar" aria-label="빠른 상담">
   <a href="sms:01090420578?&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%B9%84%EC%8A%A4%ED%8A%B8%20%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4%20%EC%B2%B4%ED%97%98%C2%B7%EC%9E%85%EB%8B%A8%20%EC%83%81%EB%8B%B4%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A-%20%EC%95%84%EC%9D%B4%20%EB%82%98%EC%9D%B4%28%ED%95%99%EB%85%84%29%3A%0A-%20%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8A%B8%20/%20%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4%20%EA%B2%BD%ED%97%98%3A%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%B2%B4%ED%97%98%20%EC%9A%94%EC%9D%BC%28%ED%86%A0/%EC%9D%BC%29%3A">💬<span>문자 상담</span></a>
   <a href="tel:010-9042-0578">📞<span>전화</span></a>
   <a href="https://ig.me/m/beast_icehockey" target="_blank" rel="noopener">📷<span>DM</span></a>
-  <a class="hl" href="#contact">⛸<span>무료 체험</span></a>
+  <a class="hl" href="#contact" data-book>⛸<span>체험 예약</span></a>
 </nav>
 
 <footer>
@@ -767,6 +897,60 @@
       els.forEach(e=>e.textContent=t);
     }
     tick();setInterval(tick,1000);
+  })();
+
+  (function(){
+    const PHONE='01090420578';
+    const SLOTS={6:'12:30',0:'20:30'}; // 토, 일
+    const box=document.getElementById('book'), G=document.getElementById('calG'), T=document.getElementById('calT');
+    let pick=null, msg='';
+    const today=new Date(); today.setHours(0,0,0,0);
+    const first=new Date(today.getFullYear(),today.getMonth(),1);
+    const last=new Date(today); last.setDate(last.getDate()+42);
+    let view=new Date(first);
+    const W='일월화수목금토';
+    function draw(){
+      T.textContent=view.getFullYear()+'년 '+(view.getMonth()+1)+'월';
+      G.innerHTML='';
+      const y=view.getFullYear(), m=view.getMonth(), n=new Date(y,m+1,0).getDate();
+      for(let i=0;i<new Date(y,m,1).getDay();i++) G.insertAdjacentHTML('beforeend','<span></span>');
+      for(let d=1;d<=n;d++){
+        const dt=new Date(y,m,d), t=SLOTS[dt.getDay()];
+        if(t && dt>today && dt<=last){
+          const b=document.createElement('button'); b.type='button'; b.className='d'+(pick&&+pick===+dt?' on':'');
+          b.innerHTML=d+'<small>'+t+'</small>';
+          b.onclick=()=>{pick=dt; draw(); document.getElementById('bkPick').textContent='✓ '+(m+1)+'월 '+d+'일 ('+W[dt.getDay()]+') '+t+' · 제니스링크';};
+          G.appendChild(b);
+        } else G.insertAdjacentHTML('beforeend','<span class="d">'+d+'</span>');
+      }
+      document.querySelector('.cal-nav[data-m="-1"]').disabled = +view<=+first;
+      document.querySelector('.cal-nav[data-m="1"]').disabled = new Date(y,m+1,1)>last;
+    }
+    document.querySelectorAll('.cal-nav').forEach(b=>b.onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+ +b.dataset.m,1);draw();});
+    function open(e){ if(e){e.preventDefault();} document.getElementById('menu').classList.remove('open'); box.hidden=false; document.body.classList.add('bk-open'); draw(); }
+    function close(){ box.hidden=true; document.body.classList.remove('bk-open'); }
+    document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',open));
+    box.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',close));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close();});
+    const ph=document.getElementById('bkPhone');
+    ph.addEventListener('input',()=>{let v=ph.value.replace(/\D/g,'').slice(0,11); ph.value=v.length>7?v.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'):v.length>3?v.slice(0,3)+'-'+v.slice(3):v;});
+    function smsHref(){ return 'sms:'+PHONE+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(msg); }
+    document.getElementById('bkf').addEventListener('submit',e=>{
+      e.preventDefault();
+      const err=document.getElementById('bkErr'), age=document.getElementById('bkAge').value, h=document.getElementById('bkH').value, f=document.getElementById('bkF').value;
+      err.textContent='';
+      if(!pick) return err.textContent='원하는 체험일을 선택해 주세요.';
+      if(!/^01\d-\d{3,4}-\d{4}$/.test(ph.value)) return err.textContent='연락처를 정확히 입력해 주세요.';
+      if(!age) return err.textContent='아이 나이(학년)를 선택해 주세요.';
+      if(!h||!f) return err.textContent='장비 준비를 위해 키와 발 사이즈를 입력해 주세요.';
+      msg='[비스트 무료 체험 예약]\n- 체험일: '+document.getElementById('bkPick').textContent.replace('✓ ','')+'\n- 연락처: '+ph.value+'\n- 아이 나이: '+age+'\n- 키: '+h+'cm / 발: '+f+'mm\n- 경험: '+document.getElementById('bkExp').value;
+      document.getElementById('bkSum').textContent=msg;
+      document.getElementById('bkSms').href=smsHref();
+      document.getElementById('bkForm').hidden=true; document.getElementById('bkDone').hidden=false;
+      location.href=smsHref();
+    });
+    document.getElementById('bkCopy').onclick=async function(){const t='010-9042-0578 로 보내주세요\n\n'+msg; try{await navigator.clipboard.writeText(t);this.textContent='복사됐어요! 문자로 붙여넣어 보내주세요 ✓';}catch(e){prompt('아래 내용을 복사해 010-9042-0578로 보내주세요',msg);}};
+    if(location.hash==='#reserve') open();
   })();
 </script>
 <script async src="https://www.instagram.com/embed.js"></script>
