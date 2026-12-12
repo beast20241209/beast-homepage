@@ -309,6 +309,17 @@
     .egrid{grid-template-columns:1fr}
     .nav .wrap{position:relative}
   }
+
+  /* gallery */
+  .gallery{background:#fff}
+  .masonry{columns:4 260px;column-gap:14px;margin-top:30px}
+  .ph{break-inside:avoid;margin:0 0 14px;position:relative;border-radius:14px;overflow:hidden;background:var(--ice)}
+  .ph img{width:100%;display:block;transition:transform .4s}
+  .ph:hover img{transform:scale(1.04)}
+  .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;background:linear-gradient(transparent,rgba(14,20,54,.85));color:#fff;font-size:14px;font-weight:700}
+  .btn.ghost-dark{border:1.5px solid var(--navy);color:var(--navy);background:transparent}
+  .hero{background:linear-gradient(160deg,rgba(14,20,54,.93) 0%,rgba(20,27,69,.86) 55%,rgba(26,34,88,.9) 100%),url(assets/photos/hero.jpg) center/cover no-repeat!important}
+  @media (max-width:900px){.masonry{columns:2 150px;column-gap:10px}.ph{margin-bottom:10px}.ph figcaption{font-size:12.5px;padding:20px 10px 8px}}
 </style>
 </head>
 <body>
@@ -327,6 +338,7 @@
       <a href="#why">왜 하키?</a>
       <a href="#program">훈련 안내</a>
       <a href="#coaches">코칭스태프</a>
+      <a href="#gallery">사진</a>
       <a href="#record">대회 활동</a>
       <a href="#media">릴스</a>
       <a href="#blog">블로그</a>
@@ -538,6 +550,32 @@
   </div>
 </section>
 
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="bhead">
+      <div>
+        <div class="eyebrow">Beast Moments</div>
+        <h2>아이들은 지금, 이렇게 자라고 있어요</h2>
+      </div>
+      <a class="btn ghost-dark" href="https://www.instagram.com/beast_icehockey/" target="_blank" rel="noopener">@beast_icehockey 더 보기 →</a>
+    </div>
+    <div class="masonry">
+      <figure class="ph reveal"><img src="assets/photos/g01.jpg" alt="2025–26 전주 주니어리그 JJHL 우승" loading="lazy"><figcaption>2025–26 전주 주니어리그 JJHL 우승</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g02.jpg" alt="제14회 부산광역시장배 준우승" loading="lazy"><figcaption>제14회 부산광역시장배 준우승</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g03.jpg" alt="골! 함께 기뻐하는 순간" loading="lazy"><figcaption>골! 함께 기뻐하는 순간</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g04.jpg" alt="2024 비스트 아이스하키팀 창단식" loading="lazy"><figcaption>2024 비스트 아이스하키팀 창단식</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g05.jpg" alt="경기 전 스틱 세리머니" loading="lazy"><figcaption>경기 전 스틱 세리머니</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g06.jpg" alt="코칭스태프와 함께" loading="lazy"><figcaption>코칭스태프와 함께</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g07.jpg" alt="빙판 위 팀 미팅" loading="lazy"><figcaption>빙판 위 팀 미팅</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g08.jpg" alt="실전 경기" loading="lazy"><figcaption>실전 경기</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g09.jpg" alt="2026 시즌 단체 사진" loading="lazy"><figcaption>2026 시즌 단체 사진</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g10.jpg" alt="기초 스케이팅 훈련" loading="lazy"><figcaption>기초 스케이팅 훈련</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g11.jpg" alt="승리의 기쁨" loading="lazy"><figcaption>승리의 기쁨</figcaption></figure>
+      <figure class="ph reveal"><img src="assets/photos/g12.jpg" alt="국제 대회 단체 사진" loading="lazy"><figcaption>국제 대회 단체 사진</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="record" id="record">
   <div class="wrap">
     <div class="eyebrow">Records</div>
@@ -560,6 +598,7 @@
           <li><b>2026 창원시협회장배</b><span class="d">U12</span></li>
           <li><b>구미 슈퍼리그</b><span class="d">U12 · 프리시즌 · 정규리그</span></li>
           <li><b>제5회 인천광역시장배</b></li>
+          <li><b>2026 Polaris Cup: Northern Path</b><span class="d">U12 · 3.14–15</span></li>
           <li><b>일본 나고야 국제교류전</b></li>
           <li><b>2026–27 전주 주니어 아이스하키리그 (JJHL)</b><span class="d">U12 Group C</span></li>
           <li><b>비스트 + 고스트 구미 하계 캠프</b></li>
@@ -573,7 +612,7 @@
           <li><b>2025 Taipei Cup (대만)</b><span class="d">9.3–6 · Taipei Arena 초청 참가</span></li>
           <li><b>제7회 대구광역시장배 국제대회</b><span class="d">U12</span></li>
           <li><b>제16회 서울시협회장배</b></li>
-          <li><b>제14회 부산시장배</b></li>
+          <li class="w"><b>제14회 부산광역시장배</b> <span class="tag">🥈 준우승</span></li>
           <li><b>제9회 고양특례시장배</b></li>
           <li><b>제5회 서울시 아이스하키 클럽리그</b><span class="d">U10</span></li>
           <li><b>구미 슈퍼리그</b><span class="d">U10 · 쇼케이스</span></li>
