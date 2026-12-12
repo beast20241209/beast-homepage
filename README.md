@@ -79,3 +79,7 @@ python3 tools/update_reels.py --codes DgxK0t3RGDX Dgcq9L_xdKb   # 릴스를 직�
 1. `tools/booking_apps_script.gs` 맨 위 주석의 순서대로 구글 시트에 Apps Script 웹 앱을 배포한다.
 2. 받은 웹 앱 URL(`https://script.google.com/macros/s/.../exec`)을 `index.html`의 `const SHEET_URL=''` 에 넣고 push 한다.
 3. URL이 비어 있으면 예약 폼은 문자(010-9042-0578) 접수 방식으로 동작한다.
+
+## 운영 매뉴얼
+
+배포(Cloudflare Pages)·도메인·보안·수정 방법은 [OPERATIONS.md](OPERATIONS.md)를 참고하세요.
