@@ -426,7 +426,7 @@
 </header>
 
 <section class="hero" id="top">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero_poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <video class="hero-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="assets/hero_poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div>
       <div class="eyebrow">Beast Ice Hockey Club · Since 2024</div>
@@ -983,5 +983,15 @@
   })();
 </script>
 <script async src="https://www.instagram.com/embed.js"></script>
+<script>
+/* 모바일 영상 자동재생 보강: 저전력 모드·인앱 브라우저에서 막히면 첫 터치/스크롤 때 재생 */
+(function(){var v=document.querySelector('.hero-video');if(!v)return;
+v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
+function go(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+go();v.addEventListener('loadeddata',go);v.addEventListener('canplay',go);
+['touchstart','touchend','click','scroll','keydown'].forEach(function(e){window.addEventListener(e,go,{passive:true});});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});
+window.addEventListener('pageshow',go);})();
+</script>
 </body>
 </html>
