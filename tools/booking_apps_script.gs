@@ -17,6 +17,8 @@
 var SHEET_ID = '1-7tfJbtA18LONQW99B5j_fRBHBrClaIONzO9Yc-J8Y8'; // 비워두면 이 스크립트가 붙은 시트를 사용
 var SHEET_NAME = '체험예약';
 var NOTIFY = true;
+// 알림 받을 메일 (여러 개면 쉼표로 구분). 시트 주인 계정 메일에도 함께 보낸다.
+var NOTIFY_TO = 'icetime30@naver.com';
 var HEADERS = ['접수시각', '체험일', '연락처', '아이 나이', '키(cm)', '발(mm)', '경험', '처리상태', '메모'];
 
 function doPost(e) {
@@ -43,11 +45,24 @@ function doPost(e) {
     sh.appendRow(row);
 
     if (NOTIFY) {
-      var body = '[비스트 무료 체험 예약]\n'
+      var tel = phone.replace(/-/g, '');
+      var subject = '🏒 [비스트] 새 체험 예약 · ' + row[1] + ' · ' + row[3];
+      var text = '[비스트 무료 체험 예약]\n'
         + '체험일: ' + row[1] + '\n연락처: ' + phone + '\n아이 나이: ' + row[3]
         + '\n키/발: ' + row[4] + 'cm / ' + row[5] + 'mm\n경험: ' + row[6]
-        + '\n\n시트 보기: ' + ss.getUrl();
-      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '[비스트] 새 체험 예약 - ' + row[1], body);
+        + '\n\n예약 시트: ' + ss.getUrl();
+      var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.6">'
+        + '<h2 style="margin:0 0 8px;color:#141b45">🏒 새 체험 예약이 접수되었습니다</h2>'
+        + '<table style="border-collapse:collapse">'
+        + [['체험일', row[1]], ['연락처', phone], ['아이 나이', row[3]], ['키 / 발', row[4] + 'cm / ' + row[5] + 'mm'], ['경험', row[6]]]
+            .map(function (r) { return '<tr><td style="padding:4px 14px 4px 0;color:#6b7194">' + r[0] + '</td><td style="padding:4px 0;font-weight:bold">' + esc(r[1]) + '</td></tr>'; }).join('')
+        + '</table><p style="margin:16px 0">'
+        + '<a href="tel:' + tel + '" style="background:#141b45;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin-right:6px">📞 바로 전화</a>'
+        + '<a href="sms:' + tel + '" style="background:#eef1f8;color:#141b45;padding:10px 16px;border-radius:8px;text-decoration:none;margin-right:6px">💬 문자</a>'
+        + '<a href="' + ss.getUrl() + '" style="color:#141b45">예약 시트 열기</a></p></div>';
+      var to = [NOTIFY_TO, Session.getEffectiveUser().getEmail()].filter(String).join(',');
+      MailApp.sendEmail({ to: to, subject: subject, body: text, htmlBody: html, name: '비스트 홈페이지 예약' });
     }
     return out_({ ok: true });
   } catch (err) {
