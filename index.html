@@ -140,17 +140,24 @@
   .nbtn{background:#03c75a;color:#fff}
 
   /* record */
-  .tl{position:relative;margin-top:36px;padding-left:28px}
-  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--navy),var(--silver))}
-  .ev{position:relative;padding:0 0 26px}
-  .ev::before{content:"";position:absolute;left:-27px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
-  .ev.win::before{background:#f5c542;border-color:#c99a14}
-  .ev .y{font-family:Oswald,sans-serif;font-size:14px;color:#6b7194;letter-spacing:.08em}
-  .ev h4{font-size:18px;color:var(--navy)}
-  .ev p{font-size:15px;color:#4a5072}
-  .tag{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:#fff4d1;color:#8a6500;vertical-align:2px}
-  .record .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-  .banner{border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 60px rgba(20,27,69,.18);position:sticky;top:100px}
+  .record{background:#fff}
+  .trophies{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px}
+  .trophy{background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;border-radius:var(--radius);padding:24px 18px;position:relative;overflow:hidden}
+  .trophy::after{content:"";position:absolute;inset:0;background:radial-gradient(160px 120px at 85% 0%,rgba(245,197,66,.28),transparent 70%);pointer-events:none}
+  .trophy .cup{font-size:30px}
+  .trophy .ty{font-family:Oswald,sans-serif;color:#f5c542;font-size:14px;letter-spacing:.08em;margin-top:8px}
+  .trophy h4{font-size:17px;margin:2px 0 6px;line-height:1.35}
+  .trophy p{font-size:14px;color:#d6dbea}
+  .years{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;align-items:start}
+  .year{background:var(--ice);border-radius:var(--radius);padding:24px 22px}
+  .yh{font-family:Oswald,sans-serif;font-size:30px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:8px}
+  .year ul{list-style:none}
+  .year li{padding:9px 0;border-top:1px solid rgba(20,27,69,.08);font-size:15px;color:var(--navy)}
+  .year li:first-child{border-top:0}
+  .year li .d{display:block;font-size:13.5px;color:#5b6185;margin-top:1px}
+  .year li.w b{color:#8a6500}
+  .tag{display:inline-block;margin-left:4px;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:6px;background:#fff4d1;color:#8a6500;vertical-align:1px}
+  .banner{border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 60px rgba(20,27,69,.18);margin-top:26px;width:100%}
 
   /* media (reels) */
   .media{background:#fff}
@@ -193,7 +200,9 @@
     .strip .wrap{grid-template-columns:repeat(2,1fr)}
     .stat:nth-child(3){border-left:0}
     .stat{border-top:1px solid rgba(255,255,255,.1)}
-    .about .wrap,.record .wrap,.pgrid{grid-template-columns:1fr}
+    .about .wrap,.pgrid{grid-template-columns:1fr}
+    .trophies{grid-template-columns:1fr 1fr}
+    .years{grid-template-columns:1fr}
     .about .badge{max-width:240px}
     .grid5{grid-template-columns:1fr;gap:10px}
     .values .card{display:grid;grid-template-columns:52px 1fr;column-gap:8px;align-items:center;padding:16px 20px}
@@ -201,7 +210,6 @@
     .values .card h3{margin:0;font-size:19px}
     .values .card p{font-size:15px}
     .growth{padding:30px 22px}
-    .banner{position:static}
     .rgrid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
     .rgrid > .reel:nth-child(n+4){display:none}
     .cgrid{grid-template-columns:1fr}
@@ -358,18 +366,60 @@
 
 <section class="record" id="record">
   <div class="wrap">
-    <div>
-      <div class="eyebrow">Records</div>
-      <h2>대회 · 캠프 활동</h2>
-      <div class="tl">
-        <div class="ev reveal"><div class="y">2024</div><h4>비스트 아이스하키팀 창단</h4><p>9월 정식 팀 훈련 시작, 창단식 개최</p></div>
-        <div class="ev win reveal"><div class="y">2024</div><h4>제8회 고양특례시장배 <span class="tag">🏆 우승</span></h4><p>창단 첫해 우승</p></div>
-        <div class="ev reveal"><div class="y">2024</div><h4>제11회 제니스리그</h4><p>U10 · U12 출전</p></div>
-        <div class="ev reveal"><div class="y">2024</div><h4>제13회 부산광역시장배 · 제7회 경남시협회장배</h4><p>대회 출전</p></div>
-        <div class="ev reveal"><div class="y">2024</div><h4>일본 오카야마·오사카 캠프</h4><p>제15회 효고챌린지컵 참가</p></div>
-        <div class="ev reveal"><div class="y">2024–25</div><h4>전주 주니어 아이스하키리그</h4><p>U12 출전</p></div>
-        <div class="ev win reveal"><div class="y">2025–26</div><h4>전주 주니어 아이스하키리그 (JJHL) <span class="tag">🏆 U10 우승</span> <span class="tag">🏆 U12 우승</span></h4><p>U10 디비전 · U12 디비전 동반 우승</p></div>
-        <div class="ev reveal"><div class="y">2026</div><h4>Taipei Cup</h4><p>해외 대회 참가</p></div>
+    <div class="eyebrow">Records</div>
+    <h2>대회 · 캠프 활동</h2>
+    <p style="color:#4a5072">창단 후 국내 대회와 해외 교류전에 꾸준히 참가하며, 여러 부문에서 성과를 내고 있습니다.</p>
+    <div class="trophies">
+      <div class="trophy reveal"><div class="cup">🏆</div><div class="ty">2024</div><h4>제8회 고양특례시장배</h4><p>U12 디비전Ⅱ 전승 우승</p></div>
+      <div class="trophy reveal"><div class="cup">🏆</div><div class="ty">2025</div><h4>방콕 파라다이스컵</h4><p>U14 Group 1 우승</p></div>
+      <div class="trophy reveal"><div class="cup">🏆</div><div class="ty">2025–26</div><h4>전주 주니어리그 JJHL</h4><p>U10 Division 4 전승 우승</p></div>
+      <div class="trophy reveal"><div class="cup">🏆</div><div class="ty">2025–26</div><h4>전주 주니어리그 JJHL</h4><p>U12 Division 4 전승 우승</p></div>
+      <div class="trophy reveal"><div class="cup">🏆</div><div class="ty">2026</div><h4>제17회 서울시협회장배</h4><p>Division 4 우승</p></div>
+    </div>
+    <div class="years">
+      <div class="year reveal">
+        <div class="yh">2026</div>
+        <ul>
+          <li class="w"><b>제17회 서울시협회장배</b> <span class="tag">🏆 우승</span><span class="d">Division 4</span></li>
+          <li><b>2026 강원도지사배</b></li>
+          <li><b>대구 제2빙상장 개장기념 전국 유소년대회</b></li>
+          <li><b>2026 창원시협회장배</b><span class="d">U12</span></li>
+          <li><b>구미 슈퍼리그</b><span class="d">U12 · 프리시즌 · 정규리그</span></li>
+          <li><b>제5회 인천광역시장배</b></li>
+          <li><b>일본 나고야 국제교류전</b></li>
+          <li><b>2026–27 전주 주니어 아이스하키리그 (JJHL)</b><span class="d">U12 Group C</span></li>
+          <li><b>비스트 + 고스트 구미 하계 캠프</b></li>
+        </ul>
+      </div>
+      <div class="year reveal">
+        <div class="yh">2025</div>
+        <ul>
+          <li class="w"><b>방콕 파라다이스컵 (태국)</b> <span class="tag">🏆 우승</span><span class="d">U14 Group 1</span></li>
+          <li class="w"><b>2025–26 전주 주니어 아이스하키리그 (JJHL)</b> <span class="tag">🏆 우승</span><span class="d">U10 · U12 Division 4 동반 전승</span></li>
+          <li><b>2025 Taipei Cup (대만)</b><span class="d">9.3–6 · Taipei Arena 초청 참가</span></li>
+          <li><b>제7회 대구광역시장배 국제대회</b><span class="d">U12</span></li>
+          <li><b>제16회 서울시협회장배</b></li>
+          <li><b>제14회 부산시장배</b></li>
+          <li><b>제9회 고양특례시장배</b></li>
+          <li><b>제5회 서울시 아이스하키 클럽리그</b><span class="d">U10</span></li>
+          <li><b>구미 슈퍼리그</b><span class="d">U10 · 쇼케이스</span></li>
+          <li><b>제1회 구춘 유소년 대회</b></li>
+          <li><b>초등연맹 꿈나무 아이스하키대회</b><span class="d">1·2·3차</span></li>
+          <li><b>대한아이스하키협회 유소년 아이리그</b></li>
+          <li><b>구미 하계 캠프</b></li>
+        </ul>
+      </div>
+      <div class="year reveal">
+        <div class="yh">2024</div>
+        <ul>
+          <li><b>비스트 아이스하키팀 창단</b><span class="d">9월 정식 팀 훈련 시작 · 창단식</span></li>
+          <li class="w"><b>제8회 고양특례시장배</b> <span class="tag">🏆 우승</span><span class="d">U12 디비전Ⅱ 전승</span></li>
+          <li><b>제11회 제니스리그</b><span class="d">U10 · U12</span></li>
+          <li><b>제13회 부산광역시장배</b></li>
+          <li><b>제7회 경남시협회장배</b></li>
+          <li><b>일본 오카야마·오사카 캠프</b><span class="d">제15회 효고챌린지컵 참가</span></li>
+          <li><b>2024–25 전주 주니어 아이스하키리그</b><span class="d">U12</span></li>
+        </ul>
       </div>
     </div>
     <img class="banner reveal" src="assets/banner.jpg" alt="WHAT MAKES YOU AWESOME! BEAST! 배너">
