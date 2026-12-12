@@ -126,7 +126,7 @@
 | 서비스 | 상태 | 계정 | 비고 |
 |---|---|---|---|
 | 구글 서치 콘솔 | ✅ 도메인 속성 `beasticehockey.com` 소유권 확인, 사이트맵 제출 완료 | galaxiasm30@gmail.com | 확인용 DNS TXT 레코드(`google-site-verification=…`)는 **지우지 않습니다**. 다른 관리자는 설정 → 사용자 및 권한에서 추가 |
-| 네이버 서치어드바이저 | 진행 중 | (등록한 네이버 계정) | HTML 태그 방식으로 소유 확인 → `https://beasticehockey.com/sitemap.xml` 제출 |
+| 네이버 서치어드바이저 | ✅ 소유 확인 완료 (HTML 태그) | 등록한 네이버 계정 | `index.html`의 `naver-site-verification` 메타 태그는 **지우지 않습니다**. 사이트맵: 요청 → 사이트맵 제출에 `https://beasticehockey.com/sitemap.xml` |
 
 
 ---
