@@ -106,7 +106,7 @@
 | SSL/TLS → Overview | 암호화 모드 **전체(Full)**, 자동 모드 (Pages는 Cloudflare 내부라 이대로 안전) ✅ 적용됨 |
 | SSL/TLS → Edge Certificates | **항상 HTTPS 사용: On**, **자동 HTTPS 다시 쓰기: On**, **최소 TLS: 1.2**, TLS 1.3 On ✅ 적용됨 |
 | DNS → Settings | **DNSSEC 사용** ✅ 적용됨 |
-| 규칙 → 리디렉션 규칙 | **WWW에서 루트로 리디렉션** (www.beasticehockey.com → beasticehockey.com, 301) ✅ 적용됨 |
+| 규칙 → 리디렉션 규칙 | **WWW에서 루트로 리디렉션** (www.beasticehockey.com → beasticehockey.com, 301) ✅ 적용됨. "HTTP를 HTTPS로 (robots.txt 제외)" 규칙은 **꺼 둠** (Cloudflare Pages가 http를 항상 https로 넘기므로 효과 없음) |
 | 보안 → Bots | Bot Fight Mode는 **꺼 둠**. 카카오톡·네이버 링크 미리보기 수집기까지 막을 수 있어서. 스팸 공격이 생기면 그때 켭니다. |
 | 도메인 등록 정보 | **자동 연장 On** ✅, 이전 잠금(Cloudflare Registrar 기본 적용) |
 | 계정 | GitHub·Cloudflare·Google(beast20241209) 모두 **2단계 인증** |
@@ -126,6 +126,7 @@
 | 서비스 | 상태 | 계정 | 비고 |
 |---|---|---|---|
 | 구글 서치 콘솔 | ✅ 도메인 속성 `beasticehockey.com` 소유권 확인, 사이트맵 제출 완료 | galaxiasm30@gmail.com | 확인용 DNS TXT 레코드(`google-site-verification=…`)는 **지우지 않습니다**. 다른 관리자는 설정 → 사용자 및 권한에서 추가 |
+| robots.txt | ✅ `https://beasticehockey.com/robots.txt` (Yeti·모든 로봇 허용, 사이트맵 주소 포함). `tools/build.sh`가 배포 때마다 생성 | - | 네이버 검사는 반드시 `https://` 주소로. `http://` 로 검사하면 301 때문에 "없음"으로 나오지만 정상 |
 | 네이버 서치어드바이저 | ✅ 소유 확인 완료 (HTML 태그) | 등록한 네이버 계정 | `index.html`의 `naver-site-verification` 메타 태그는 **지우지 않습니다**. 사이트맵: 요청 → 사이트맵 제출에 `https://beasticehockey.com/sitemap.xml` |
 
 
