@@ -14,6 +14,7 @@
  * 예약이 들어오면 시트에 한 줄씩 쌓이고, 시트 주인 계정 메일로 알림이 간다.
  * 메일 알림이 필요 없으면 NOTIFY 를 false 로 바꾼다.
  */
+var SHEET_ID = '1-7tfJbtA18LONQW99B5j_fRBHBrClaIONzO9Yc-J8Y8'; // 비워두면 이 스크립트가 붙은 시트를 사용
 var SHEET_NAME = '체험예약';
 var NOTIFY = true;
 var HEADERS = ['접수시각', '체험일', '연락처', '아이 나이', '키(cm)', '발(mm)', '경험', '처리상태', '메모'];
@@ -29,7 +30,7 @@ function doPost(e) {
     var phone = clean(p.phone, 20);
     if (!/^01\d-?\d{3,4}-?\d{4}$/.test(phone) || !p.date) return out_({ ok: false, error: 'invalid' });
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) {
       sh.appendRow(HEADERS);
