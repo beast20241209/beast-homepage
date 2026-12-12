@@ -330,7 +330,15 @@
   .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
   .hero::before{z-index:1!important}
   .hero .wrap,.hero .scroll{z-index:2!important}
-  .hero::before{opacity:1!important;background:linear-gradient(90deg,rgba(14,20,54,.92) 0%,rgba(14,20,54,.72) 45%,rgba(14,20,54,.35) 100%)!important;z-index:0}
+  .hero::before{opacity:1!important;background:linear-gradient(90deg,rgba(10,14,40,.96) 0%,rgba(10,14,40,.9) 40%,rgba(10,14,40,.7) 70%,rgba(10,14,40,.55) 100%)!important;z-index:0}
+  .hero .wrap{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+  .hero .chip{background:rgba(10,14,40,.6)!important;border-color:rgba(255,255,255,.35)!important}
+  .hero p.lead{color:#fff!important}
+  .hero .eyebrow{color:#9fbaff!important}
+  .c-btn{background:rgba(10,14,40,.55)}
+  .c-main,.c-book{text-shadow:none}
+  .c-main{background:#fff!important;color:var(--navy)!important}
+  .c-book{background:var(--accent,#7fa2ff)!important}
   .hero .wrap{grid-template-columns:minmax(0,640px)!important}
   /* booking */
   .c-book{grid-column:1/-1;background:var(--accent,#7fa2ff);border-color:transparent;color:#0e1436;font-family:inherit;cursor:pointer}
@@ -385,7 +393,7 @@
   .bk-alt{display:block;border:1.5px solid #d5dbe8;background:#fff;border-radius:12px;padding:12px;font-size:14.5px;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit}
   body.bk-open{overflow:hidden}
   @media (max-width:900px){
-    .hero::before{background:linear-gradient(180deg,rgba(14,20,54,.55) 0%,rgba(14,20,54,.78) 45%,rgba(14,20,54,.95) 100%)!important}
+    .hero::before{background:linear-gradient(180deg,rgba(10,14,40,.82) 0%,rgba(10,14,40,.86) 50%,rgba(10,14,40,.95) 100%)!important}
     .hero .wrap{grid-template-columns:1fr!important}
     .brand .bt b{font-size:18px}
   }
