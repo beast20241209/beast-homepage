@@ -5,7 +5,7 @@
 # - SITE_URL(예: https://beasticehockey.com)로 대표 주소·공유 미리보기·검색엔진 파일을 만든다.
 #   SITE_URL 은 Cloudflare Pages > 설정 > 환경 변수에서 지정한다.
 set -euo pipefail
-SITE_URL="${SITE_URL:-https://beast-homepage.pages.dev}"
+SITE_URL="${SITE_URL:-https://beasticehockey.com}"
 SITE_URL="${SITE_URL%/}"
 OUT=dist
 rm -rf "$OUT"; mkdir -p "$OUT"

@@ -1,5 +1,11 @@
 # BEAST ICE HOCKEY CLUB 홈페이지 운영 매뉴얼
 
+- **홈페이지:** https://beasticehockey.com (www 주소도 연결)
+- **Cloudflare Pages 주소(예비):** https://beast-homepage.pages.dev
+- **GitHub Pages 주소(예비):** https://beast20241209.github.io/beast-homepage/
+- **도메인:** Cloudflare Registrar, 자동 연장 켜짐, 만료 2027-12-13, 연 US$11.17
+- **Cloudflare 계정:** beast20241209@gmail.com
+
 이 문서는 비스트 홈페이지를 배포하고, 도메인과 보안을 관리하고, Claude Code로 계속 고쳐 나가기 위한 안내서입니다.
 비밀번호·토큰 같은 비밀 값은 이 문서에 절대 적지 않습니다.
 
@@ -65,7 +71,7 @@
 | Framework preset | `None` |
 | Build command | `bash tools/build.sh` |
 | Build output directory | `dist` |
-| Environment variables | `SITE_URL` = `https://(최종 도메인)` (도메인을 정하기 전에는 비워 둡니다) |
+| Environment variables | 없음. 대표 주소는 `tools/build.sh`의 기본값 `https://beasticehockey.com`을 씁니다. 도메인을 바꾸면 이 값만 고칩니다. |
 
 4. **Save and Deploy** 를 누르면 1~2분 뒤 `https://beast-homepage.pages.dev` 가 열립니다.
 5. 이후로는 GitHub `main`에 올라가는 모든 수정(블로그 자동 반영 포함)이 **자동으로 다시 배포**됩니다.
