@@ -26,6 +26,9 @@ open(p, "w", encoding="utf-8").write(s)
 PY
 
 cat > "$OUT/robots.txt" <<TXT
+User-agent: Yeti
+Allow: /
+
 User-agent: *
 Allow: /
 Sitemap: $SITE_URL/sitemap.xml
