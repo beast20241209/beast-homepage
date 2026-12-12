@@ -846,18 +846,20 @@
         </div>
         <label class="bk-l" for="bkExp">스케이트 경험</label>
         <select id="bkExp"><option>처음이에요</option><option>스케이트 조금 타봤어요</option><option>아이스하키 경험 있어요</option></select>
+        <input type="text" name="website" id="bkHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
         <p class="bk-err" id="bkErr" role="alert"></p>
         <button class="bk-go" type="submit">체험 예약하기</button>
-        <p class="bk-note">예약하기를 누르면 문자 앱이 열리고 예약 내용이 자동으로 채워져요. <b>전송</b>만 누르면 접수됩니다.</p>
+        <p class="bk-note" id="bkNote">예약하기를 누르면 문자 앱이 열리고 예약 내용이 자동으로 채워져요. <b>전송</b>만 누르면 접수됩니다.</p>
       </form>
     </div>
     <div id="bkDone" hidden>
       <div class="bk-ok">✓</div>
-      <h3>체험 예약 내용이 준비되었습니다</h3>
-      <p class="bk-sub">문자 앱에서 <b>전송</b>을 눌러야 접수가 완료돼요.<br>확인하는 대로 김동욱 감독이 바로 연락드릴게요.</p>
+      <h3 id="bkDoneT">체험 예약 내용이 준비되었습니다</h3>
+      <p class="bk-sub" id="bkDoneP">문자 앱에서 <b>전송</b>을 눌러야 접수가 완료돼요.<br>확인하는 대로 김동욱 감독이 바로 연락드릴게요.</p>
       <pre class="bk-sum" id="bkSum"></pre>
       <div class="bk-acts">
         <a class="bk-go" id="bkSms" href="#">💬 문자 다시 열기</a>
+        <button class="bk-alt" type="button" data-close>닫기</button>
         <button class="bk-alt" type="button" id="bkCopy">문자가 안 열리나요? 내용 복사</button>
         <a class="bk-alt" href="tel:010-9042-0578">📞 전화로 예약하기 010-9042-0578</a>
       </div>
@@ -909,6 +911,8 @@
 
   (function(){
     const PHONE='01090420578';
+    // 구글 시트 접수 주소 (tools/booking_apps_script.gs 배포 후 웹 앱 URL). 비어 있으면 문자 접수로 동작
+    const SHEET_URL='';
     const SLOTS={6:'12:30',0:'20:30'}; // 토, 일
     const box=document.getElementById('book'), G=document.getElementById('calG'), T=document.getElementById('calT');
     let pick=null, msg='';
@@ -943,19 +947,36 @@
     const ph=document.getElementById('bkPhone');
     ph.addEventListener('input',()=>{let v=ph.value.replace(/\D/g,'').slice(0,11); ph.value=v.length>7?v.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'):v.length>3?v.slice(0,3)+'-'+v.slice(3):v;});
     function smsHref(){ return 'sms:'+PHONE+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(msg); }
-    document.getElementById('bkf').addEventListener('submit',e=>{
+    if(SHEET_URL) document.getElementById('bkNote').innerHTML='예약 내용은 비스트에 바로 접수되고, 확인 후 전화로 연락드려요.';
+    function done(sheetOk){
+      document.getElementById('bkSum').textContent=msg;
+      document.getElementById('bkSms').href=smsHref();
+      if(sheetOk){
+        document.getElementById('bkDoneT').textContent='체험 예약이 접수되었습니다';
+        document.getElementById('bkDoneP').innerHTML='확인하는 대로 김동욱 감독이 전화로 연락드릴게요.<br>급하신 경우 아래 문자·전화로 바로 연락 주세요.';
+        document.getElementById('bkSms').textContent='💬 문자로도 보내기';
+      }
+      document.getElementById('bkForm').hidden=true; document.getElementById('bkDone').hidden=false;
+      if(!sheetOk) location.href=smsHref();
+    }
+    document.getElementById('bkf').addEventListener('submit',async e=>{
       e.preventDefault();
-      const err=document.getElementById('bkErr'), age=document.getElementById('bkAge').value, h=document.getElementById('bkH').value, f=document.getElementById('bkF').value;
+      const err=document.getElementById('bkErr'), age=document.getElementById('bkAge').value, h=document.getElementById('bkH').value, f=document.getElementById('bkF').value, exp=document.getElementById('bkExp').value;
       err.textContent='';
       if(!pick) return err.textContent='원하는 체험일을 선택해 주세요.';
       if(!/^01\d-\d{3,4}-\d{4}$/.test(ph.value)) return err.textContent='연락처를 정확히 입력해 주세요.';
       if(!age) return err.textContent='아이 나이(학년)를 선택해 주세요.';
       if(!h||!f) return err.textContent='장비 준비를 위해 키와 발 사이즈를 입력해 주세요.';
-      msg='[비스트 무료 체험 예약]\n- 체험일: '+document.getElementById('bkPick').textContent.replace('✓ ','')+'\n- 연락처: '+ph.value+'\n- 아이 나이: '+age+'\n- 키: '+h+'cm / 발: '+f+'mm\n- 경험: '+document.getElementById('bkExp').value;
-      document.getElementById('bkSum').textContent=msg;
-      document.getElementById('bkSms').href=smsHref();
-      document.getElementById('bkForm').hidden=true; document.getElementById('bkDone').hidden=false;
-      location.href=smsHref();
+      const date=document.getElementById('bkPick').textContent.replace('✓ ','');
+      msg='[비스트 무료 체험 예약]\n- 체험일: '+date+'\n- 연락처: '+ph.value+'\n- 아이 나이: '+age+'\n- 키: '+h+'cm / 발: '+f+'mm\n- 경험: '+exp;
+      if(!SHEET_URL) return done(false);
+      const btn=e.target.querySelector('.bk-go'); btn.disabled=true; btn.textContent='접수 중…';
+      try{
+        const body=new URLSearchParams({date,phone:ph.value,age,height:h,foot:f,exp,website:document.getElementById('bkHp').value});
+        await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body});
+        done(true);
+      }catch(x){ done(false); }
+      finally{ btn.disabled=false; btn.textContent='체험 예약하기'; }
     });
     document.getElementById('bkCopy').onclick=async function(){const t='010-9042-0578 로 보내주세요\n\n'+msg; try{await navigator.clipboard.writeText(t);this.textContent='복사됐어요! 문자로 붙여넣어 보내주세요 ✓';}catch(e){prompt('아래 내용을 복사해 010-9042-0578로 보내주세요',msg);}};
     if(location.hash==='#reserve') open();

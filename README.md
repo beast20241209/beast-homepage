@@ -73,3 +73,9 @@ python3 tools/update_reels.py --codes DgxK0t3RGDX Dgcq9L_xdKb   # 릴스를 직�
 - 인스타그램 릴스는 인스타그램 공식 퍼가기(embed)로 표시된다. 내 컴퓨터에서 파일을 바로 열면
   릴스 자리에 "▶ 릴스 보기" 카드만 보이고, 인터넷에 올린 뒤에는 실제 영상이 재생된다.
 - 자동 실행 간격을 바꾸려면 워크플로 파일의 `cron: "0 */3 * * *"` 를 수정한다.
+
+## 체험 예약 → 구글 시트 연동
+
+1. `tools/booking_apps_script.gs` 맨 위 주석의 순서대로 구글 시트에 Apps Script 웹 앱을 배포한다.
+2. 받은 웹 앱 URL(`https://script.google.com/macros/s/.../exec`)을 `index.html`의 `const SHEET_URL=''` 에 넣고 push 한다.
+3. URL이 비어 있으면 예약 폼은 문자(010-9042-0578) 접수 방식으로 동작한다.
