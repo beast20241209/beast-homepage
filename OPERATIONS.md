@@ -103,11 +103,12 @@
 
 | 메뉴 | 설정 |
 |---|---|
-| SSL/TLS → Overview | 암호화 모드 **Full (strict)** |
-| SSL/TLS → Edge Certificates | **Always Use HTTPS: On**, **Automatic HTTPS Rewrites: On**, **Minimum TLS: 1.2** |
-| DNS → Settings | **DNSSEC 활성화** (.com은 Cloudflare 구매 시 자동. 국내 도메인은 Cloudflare가 주는 DS 값을 가비아에 입력) |
-| Security → Bots | **Bot Fight Mode: On** |
-| 도메인 등록 정보 | **자동 연장 On**, **이전 잠금(Transfer lock) On** |
+| SSL/TLS → Overview | 암호화 모드 **전체(Full)**, 자동 모드 (Pages는 Cloudflare 내부라 이대로 안전) ✅ 적용됨 |
+| SSL/TLS → Edge Certificates | **항상 HTTPS 사용: On**, **자동 HTTPS 다시 쓰기: On**, **최소 TLS: 1.2**, TLS 1.3 On ✅ 적용됨 |
+| DNS → Settings | **DNSSEC 사용** ✅ 적용됨 |
+| 규칙 → 리디렉션 규칙 | **WWW에서 루트로 리디렉션** (www.beasticehockey.com → beasticehockey.com, 301) ✅ 적용됨 |
+| 보안 → Bots | Bot Fight Mode는 **꺼 둠**. 카카오톡·네이버 링크 미리보기 수집기까지 막을 수 있어서. 스팸 공격이 생기면 그때 켭니다. |
+| 도메인 등록 정보 | **자동 연장 On** ✅, 이전 잠금(Cloudflare Registrar 기본 적용) |
 | 계정 | GitHub·Cloudflare·Google(beast20241209) 모두 **2단계 인증** |
 
 - 보안 헤더(HSTS, 클릭재킹 방지 등)는 저장소의 `_headers` 파일로 이미 적용돼 있습니다.
@@ -189,4 +190,4 @@
 | 아이폰에서 첫 화면 영상이 멈춤 | 저전력 모드 때문. 화면을 한 번 터치하면 재생됨(정상) |
 | 블로그 새 글이 안 보임 | GitHub → Actions → Update & Deploy 실행 기록 확인 (3시간 주기) |
 | 예약 알림 메일이 안 옴 | 네이버 메일 스팸함 확인. 보낸 사람 beast20241209@gmail.com 수신 허용 |
-| "안전하지 않음" 경고 | Custom domains에서 인증서 상태 확인. SSL 모드를 Full (strict)로 |
+| "안전하지 않음" 경고 | Pages → 사용자 설정 도메인에서 상태가 '활성'인지 확인. 인증서는 Cloudflare가 자동 갱신 |
