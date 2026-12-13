@@ -199,3 +199,10 @@
 | 블로그 새 글이 안 보임 | GitHub → Actions → Update & Deploy 실행 기록 확인 (3시간 주기) |
 | 예약 알림 메일이 안 옴 | 네이버 메일 스팸함 확인. 보낸 사람 beast20241209@gmail.com 수신 허용 |
 | "안전하지 않음" 경고 | Pages → 사용자 설정 도메인에서 상태가 '활성'인지 확인. 인증서는 Cloudflare가 자동 갱신 |
+
+## 고스트 중·고등부 홈페이지 (/ghost/)
+
+- 주소: https://beasticehockey.com/ghost/ (비스트와 같은 저장소·같은 배포)
+- 파일: `ghost/index.html`, `ghost/404.html`, `ghost/assets/`. 수정 후 푸시하면 비스트와 함께 자동 배포된다.
+- 체험 예약은 문자 접수(`SHEET_URL` 비어 있음). 구글 시트로 받으려면 고스트용 Apps Script 주소를 `ghost/index.html`의 `SHEET_URL`에 넣는다.
+- 원본 작업 폴더: `video-edit/ghost_homepage` (README에 사진 출처 정리).

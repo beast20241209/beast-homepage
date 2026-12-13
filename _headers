@@ -11,3 +11,9 @@
 
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/ghost/assets/*
+  Cache-Control: public, max-age=604800
+
+/ghost/
+  Cache-Control: public, max-age=0, must-revalidate
