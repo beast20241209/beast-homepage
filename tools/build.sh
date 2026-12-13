@@ -18,11 +18,11 @@ cp -R ghost/assets "$OUT/ghost"/
 
 # 대표 주소(canonical)·공유 미리보기 절대 주소 삽입 (카카오톡·인스타 링크 미리보기용)
 python3 - "$OUT/index.html" "$SITE_URL" "$OUT/ghost/index.html" "$SITE_URL/ghost" <<'PY'
-import sys
+import sys, re
 for p, url in ((sys.argv[1], sys.argv[2]), (sys.argv[3], sys.argv[4])):
   s = open(p, encoding="utf-8").read()
   s = s.replace('content="assets/emblem.png"', f'content="{url}/assets/og.jpg"', 1)
-  s = s.replace('content="assets/og.jpg"', f'content="{url}/assets/og.jpg"', 1)
+  s = re.sub(r'content="assets/(og[^"]*\.jpg)"', lambda m: f'content="{url}/assets/{m.group(1)}"', s, count=1)
   extra = (f'<link rel="canonical" href="{url}/">\n'
            f'<meta property="og:url" content="{url}/">\n'
            f'<meta name="twitter:card" content="summary_large_image">\n')
