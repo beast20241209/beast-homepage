@@ -42,6 +42,8 @@
   .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:Oswald,sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em}
   .brand img{width:40px;height:40px;object-fit:contain}
   .menu{display:flex;gap:28px;color:#fff;font-weight:600;font-size:15px}
+  .nw{white-space:nowrap}
+  @media (max-width:600px){.lead .sep{display:none}.lead .loc{display:block}}
   .menu a{opacity:.85}.menu a:hover{opacity:1}
   .menu .sister{color:#ff9a4d;opacity:1}
   .menu a{white-space:nowrap}
@@ -414,7 +416,7 @@
 <header class="nav" id="nav">
   <a class="evbar" href="#contact" data-book>
     <span class="evb">🎁 연말 입단 이벤트</span>
-    <span class="evt">3개월 선등록 시 <b>100만원 상당 장비 지원</b> + <b>10만원 상당 유니폼 무상 증정</b></span>
+    <span class="evt"><span class="nw">3개월 선등록 시 <b>100만원 상당 장비 지원</b></span> <span class="nw">+ <b>10만원 상당 유니폼 무상 증정</b></span></span>
     <span class="evc">12/31(목) 마감까지 <b data-cd>-</b></span>
   </a>
   <div class="wrap">
@@ -442,8 +444,8 @@
     <div>
       <div class="eyebrow">Beast Ice Hockey Club · Since 2024</div>
       <h1 class="ko-h1">빙판 위에서 자라는<br><em>용기 · 끈기 · 팀워크</em></h1>
-      <div class="ko">실력은 강하게, 성장은 올바르게. <b>WE ARE BEAST.</b></div>
-      <p class="lead">5~13세 어린이·유소년 아이스하키 클럽 비스트 · 📍 제니스링크</p>
+      <div class="ko">실력은 강하게, 성장은 올바르게. <b class="nw">WE ARE BEAST.</b></div>
+      <p class="lead">5~13세 어린이·유소년 아이스하키 클럽 비스트<span class="sep"> · </span><span class="loc nw">📍 제니스링크</span></p>
       <div class="chips">
         <span class="chip">✔ 무료 체험 · 장비 대여</span>
         <span class="chip">✔ 스케이트 처음이어도 OK</span>

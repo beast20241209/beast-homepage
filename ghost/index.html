@@ -42,6 +42,8 @@
   .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:Oswald,sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em}
   .brand img{width:40px;height:40px;object-fit:contain}
   .menu{display:flex;gap:28px;color:#fff;font-weight:600;font-size:15px}
+  .nw{white-space:nowrap}
+  @media (max-width:600px){.lead .sep{display:none}.lead .loc{display:block}}
   .menu a{opacity:.85}.menu a:hover{opacity:1}
   .menu .cta{background:#fff;color:var(--navy);padding:8px 16px;border-radius:99px;opacity:1}
   .burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
@@ -444,8 +446,8 @@
     <div>
       <div class="eyebrow">Ghost Ice Hockey Club · Since 2026</div>
       <h1 class="ko-h1">기술 훈련을<br><em>실전으로</em></h1>
-      <div class="ko">함께 뛰고, 함께 이긴다. <b>TOGETHER, WE WIN.</b></div>
-      <p class="lead">중·고등학생 아이스하키 클럽 고스트 · 📍 고척 제니스아이스링크</p>
+      <div class="ko">함께 뛰고, 함께 이긴다. <b class="nw">TOGETHER, WE WIN.</b></div>
+      <p class="lead">중·고등학생 아이스하키 클럽 고스트<span class="sep"> · </span><span class="loc nw">📍 고척 제니스아이스링크</span></p>
       <div class="chips">
         <span class="chip">✔ 예비 중1 체험훈련</span>
         <span class="chip">✔ 중·고등 이적 상담</span>
